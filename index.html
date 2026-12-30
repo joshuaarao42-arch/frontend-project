@@ -24,10 +24,11 @@
     <div class="panel">
       <div class="panel-head">
         <span>CDO Fact-Check Engine</span>
-        <span class="status"><span class="status-dot"></span>online</span>
+        <span class="status"><span class="status-dot"></span><span id="engineStatus">online</span></span>
       </div>
 
       <div class="panel-body">
+        <p class="demo-notice" id="demoNotice" hidden><strong>Demo mode.</strong> Every claim gets the same sample result. Nothing is being fact-checked yet.</p>
         <div class="field">
           <label for="claimInput">News article or claim</label>
           <textarea id="claimInput" rows="5" placeholder="Enter a news claim to analyze..." maxlength="800"></textarea>
