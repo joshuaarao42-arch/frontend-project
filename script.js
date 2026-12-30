@@ -46,6 +46,11 @@ const statFakeTrend = document.getElementById('statFakeTrend');
 const topicsTableBody = document.getElementById('topicsTableBody');
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (USE_MOCK_DATA) {
+    document.getElementById('demoNotice').hidden = false;
+    document.getElementById('engineStatus').textContent = 'demo';
+  }
+
   renderHistory();
 
   claimInput.addEventListener('input', () => {
@@ -269,7 +274,8 @@ function renderResult(data) {
   resetFeedbackUI();
 
   verdictBadge.className = 'verdict ' + data.verdict;
-  verdictBadge.textContent = data.verdict.replace('-', ' ').toUpperCase();
+  const verdictLabel = data.verdict.replace('-', ' ').toUpperCase();
+  verdictBadge.textContent = USE_MOCK_DATA ? `SAMPLE: ${verdictLabel}` : verdictLabel;
 
   processingTime.textContent = data.timeTaken;
   confidenceText.textContent = `${data.confidence}%`;
@@ -440,8 +446,12 @@ function clearHistory() {
 function copyResult() {
   if (!currentAnalysisResult) return;
 
+  const heading = USE_MOCK_DATA
+    ? '[DEMO SAMPLE - this claim was NOT fact-checked]'
+    : '[CDO Fact-Check Result]';
+
   const textToCopy = `
-[CDO Fact-Check Result]
+${heading}
 Claim: "${currentAnalysisResult.rawInput}"
 Verdict: ${currentAnalysisResult.verdict.toUpperCase()}
 Confidence: ${currentAnalysisResult.confidence}%
@@ -471,18 +481,18 @@ function generateMockAnalysis(claim, category) {
   return {
     verdict: 'credible',
     confidence: 94,
-    explanation: `Cross-referenced against verified live news indexes for Cagayan de Oro. Statements match official bulletins issued for local ${category || 'public'} advisories.`,
+    explanation: `Sample explanation. A real check would compare the claim with official bulletins for local ${category || 'public'} advisories.`,
     evidence: [
       {
         source: 'CDO City Information Office',
         url: 'https://cagayandeoro.gov.ph',
-        text: 'Press release confirms details matching the submitted news claim.',
+        text: 'Sample evidence. No press release was checked.',
         reliability: '99%'
       },
       {
         source: 'Mindanao Post (Verified Media)',
         url: 'https://example.com/news',
-        text: 'Corroborating on-ground reporting confirms accuracy.',
+        text: 'Sample evidence. No article was checked.',
         reliability: '92%'
       }
     ]
